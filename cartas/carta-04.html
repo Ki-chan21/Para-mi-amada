@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta 04 para ti</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #183a36;
+      --rose: #246358;
+      --paper: #f4fffb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2.5rem 1.25rem;
+      color: var(--ink);
+      background: radial-gradient(ellipse at top, #effbf4, #c7e3db);
+      font-family: Georgia, serif;
+    }
+    main { width: min(100%, 33rem); text-align: center; }
+    h1 { margin: 0 0 4.25rem; font-size: clamp(2.4rem, 9vw, 4.6rem); font-weight: 400; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, article:focus-visible { outline: 3px solid var(--rose); outline-offset: 5px; }
+    .envelope {
+      display: grid;
+      position: relative;
+      isolation: isolate;
+      place-items: center;
+      margin: 0 auto;
+      width: min(100%, 24rem);
+      aspect-ratio: 1.58;
+      perspective: 42rem;
+      background: #245a53;
+      border: 0;
+      border-radius: .3rem;
+      box-shadow: 0 1.25rem 2.2rem #244e453b;
+    }
+    .folds, .flap, .paper-preview { position: absolute; pointer-events: none; }
+    .folds, .flap { inset: 0; }
+    .folds {
+      z-index: 2;
+      border-radius: inherit;
+      clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+      background: conic-gradient(from 53deg at 50% 57%, #3b847a 0deg 85deg, #5eaa9d 85deg 170deg, #459589 170deg 252deg, #2d7067 252deg);
+    }
+    .flap {
+      z-index: 3;
+      background: #69b8aa;
+      clip-path: polygon(0 0, 100% 0, 50% 62%);
+      transform-origin: top;
+      transition: transform .52s cubic-bezier(.25, .75, .3, 1);
+    }
+    .paper-preview {
+      z-index: 1;
+      inset: 9% 8% 9%;
+      display: grid;
+      place-items: center;
+      border: 1px solid #b5d8ce;
+      border-radius: .25rem;
+      background: var(--paper);
+      color: var(--rose);
+      font-size: 1.65rem;
+      opacity: 0;
+      transform: translateY(10%);
+      box-shadow: 0 -.2rem 1rem #244e4533;
+      transition: transform .54s ease, opacity .18s ease;
+    }
+    .seal {
+      z-index: 4;
+      width: 3.5rem;
+      height: 3.5rem;
+      display: grid;
+      place-items: center;
+      margin-top: 7%;
+      border-radius: 50%;
+      color: #e0fff6;
+      background: radial-gradient(circle at 35% 25%, #317c70, #164e45 70%);
+      box-shadow: inset 0 0 0 3px #a9e5d750, 0 .2rem .45rem #29574b60;
+      font-size: 1.6rem;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .envelope:hover .seal { transform: scale(1.08); }
+    .envelope[data-open="true"] .flap { transform: rotateX(116deg); transition-delay: .15s; }
+    .envelope[data-open="true"] .seal { opacity: 0; transform: translateY(.65rem) rotate(-15deg) scale(.72); }
+    .envelope[data-open="true"] .paper-preview {
+      opacity: 1;
+      z-index: 4;
+      transform: translateY(-12%);
+      animation: draw-paper .74s .67s both;
+    }
+    @keyframes draw-paper {
+      from { opacity: 0; transform: translateY(15%) scale(.88); }
+      to { opacity: 1; transform: translateY(-12%) scale(1); }
+    }
+    .hint { margin: 1.35rem 0 0; }
+    article {
+      position: relative;
+      margin-top: 2rem;
+      padding: clamp(1.5rem, 6vw, 3.2rem);
+      border: 1px solid #b5d8ce;
+      border-radius: .2rem;
+      background: var(--paper);
+      text-align: left;
+      box-shadow: 0 .8rem 2rem #244e451a;
+    }
+    article:not([hidden]) { animation: unfold .43s ease both; }
+    article h2 { margin: 0 0 1.25rem; font-weight: 400; font-size: 2rem; }
+    article p { font-size: 1.13rem; line-height: 1.75; overflow-wrap: anywhere; }
+    .signature { color: var(--rose); font-style: italic; }
+    .close {
+      margin-top: 1rem;
+      padding: .65rem 1rem;
+      border: 1px solid var(--rose);
+      border-radius: .3rem;
+      color: var(--rose);
+      background: transparent;
+    }
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(-.9rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* Borde metalizado y relieve dorado del sello. */
+    :root {
+      --gold: linear-gradient(125deg, #815518, #d1a34c 24%, #fff0b0 43%, #bd8733 58%, #f7dc87 78%, #8c6024);
+    }
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: .35rem;
+      z-index: 2;
+      border: 1px solid transparent;
+      border-image: var(--gold) 1;
+      pointer-events: none;
+    }
+    .seal {
+      color: #fff1b9;
+      border: 2px solid #f1ce75;
+      text-shadow: 0 1px 2px #533619;
+    }
+    article {
+      border-color: transparent;
+      background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--gold) border-box;
+    }
+    article::before {
+      content: "";
+      display: block;
+      width: 4rem;
+      height: 2px;
+      margin-bottom: 1rem;
+      background: var(--gold);
+      transform-origin: left;
+      animation: gold-line .65s ease-out both;
+    }
+    .paper-preview {
+      border-color: #bd8733;
+      text-shadow: 0 1px 1px #815518;
+      color: #9a651a;
+    }
+    @keyframes gold-line {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Para ti</h1>
+    <button class="envelope" type="button" aria-label="Abrir la carta" aria-expanded="false" aria-controls="carta">
+      <span class="paper-preview" aria-hidden="true">♥</span>
+      <span class="folds" aria-hidden="true"></span>
+      <span class="flap" aria-hidden="true"></span>
+      <span class="seal" aria-hidden="true">♥</span>
+    </button>
+    <p class="hint">Toca el sello para abrir la carta</p>
+    <article id="carta" aria-labelledby="titulo-carta" tabindex="-1" hidden>
+      <!-- Cambia el saludo, el texto y la firma por los tuyos. -->
+      <h2 id="titulo-carta">[Tu saludo]</h2>
+      <p>[Escribe aquí el primer párrafo de tu carta.]</p>
+      <p>[Escribe aquí el siguiente párrafo.]</p>
+      <p class="signature">[Tu firma]</p>
+      <button class="close" type="button">Volver a cerrar</button>
+    </article>
+  </main>
+  <script>
+    const envelope = document.querySelector(".envelope");
+    const letter = document.getElementById("carta");
+    const hint = document.querySelector(".hint");
+    const close = document.querySelector(".close");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let revealTimer;
+
+    function revealLetter() {
+      letter.hidden = false;
+      envelope.setAttribute("aria-expanded", "true");
+      letter.focus({ preventScroll: true });
+      letter.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" });
+    }
+
+    function setOpen(open) {
+      clearTimeout(revealTimer);
+      envelope.dataset.open = String(open);
+      envelope.setAttribute("aria-label", open ? "Cerrar la carta" : "Abrir la carta");
+      hint.hidden = open;
+
+      if (!open) {
+        envelope.setAttribute("aria-expanded", "false");
+        letter.hidden = true;
+        envelope.focus();
+      } else if (reducedMotion.matches) {
+        revealLetter();
+      } else {
+        revealTimer = setTimeout(revealLetter, 1410);
+      }
+    }
+
+    envelope.addEventListener("click", () => setOpen(envelope.dataset.open !== "true"));
+    close.addEventListener("click", () => setOpen(false));
+  </script>
+</body>
+</html>
+
